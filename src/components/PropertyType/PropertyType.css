@@ -1,0 +1,86 @@
+/* PropertyType — semantic/layout tokens only. No primitive literals. */
+
+.ds-property-type {
+  display: inline-flex;
+  align-items: flex-start;
+  padding: calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background var(--duration-fast) var(--ease-standard);
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.ds-property-type__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 10);
+}
+
+.ds-property-type__icon {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 7.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-property-type__icon svg,
+.ds-property-type__icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.ds-property-type__label {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  color: var(--color-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Hover state */
+.ds-property-type:hover:not(.ds-property-type--disabled) {
+  border-color: var(--color-text);
+}
+
+/* Pressed state */
+.ds-property-type:active:not(.ds-property-type--disabled) {
+  border-color: var(--color-text);
+}
+
+/* Focus state */
+.ds-property-type:focus-visible {
+  outline: none;
+  border: 2px solid var(--color-text);
+  padding: calc(var(--spacing) * 4 - 1px);
+}
+
+/* Selected state */
+.ds-property-type--selected {
+  background: var(--color-neutral-01);
+  border-color: var(--color-text);
+}
+
+/* Disabled state */
+.ds-property-type--disabled {
+  color: var(--color-text-disabled);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  cursor: not-allowed;
+}
+
+.ds-property-type--disabled .ds-property-type__label {
+  color: var(--color-text-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-property-type {
+    transition: none;
+  }
+}

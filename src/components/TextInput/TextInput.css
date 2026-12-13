@@ -1,0 +1,182 @@
+/* TextInput — semantic/layout tokens only. No primitive literals. */
+
+.ds-textinput {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-textinput__label {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-regular);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  color: var(--color-text-disabled);
+}
+
+.ds-textinput__field-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ds-textinput__field {
+  width: 100%;
+  min-height: calc(var(--spacing) * 13);
+  padding: calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  box-sizing: border-box;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-textinput__field::placeholder {
+  color: var(--color-text-disabled);
+}
+
+/* Hover state */
+.ds-textinput__field:hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--color-text);
+}
+
+/* Focus state */
+.ds-textinput__field:focus-visible {
+  outline: none;
+  border: 2px solid var(--color-text);
+  padding: calc(var(--spacing) * 3 - 1px);
+}
+
+/* Filled state (has value) */
+.ds-textinput__field:not(:placeholder-shown):not(:focus-visible) {
+  border-color: var(--color-text-disabled);
+}
+
+/* Disabled state */
+.ds-textinput__field:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-surface);
+  cursor: not-allowed;
+}
+
+/* Trailing icon */
+.ds-textinput__icon {
+  position: absolute;
+  right: calc(var(--spacing) * 3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ds-textinput__icon svg,
+.ds-textinput__icon img {
+  width: calc(var(--spacing) * 4);
+  height: calc(var(--spacing) * 4);
+}
+
+/* When icon is present, add right padding to input */
+.ds-textinput__icon ~ .ds-textinput__field,
+.ds-textinput__field-wrapper:has(.ds-textinput__icon) .ds-textinput__field {
+  padding-right: calc(var(--spacing) * 10);
+}
+
+/* ── Error state ── */
+.ds-textinput--invalid .ds-textinput__label {
+  color: var(--color-error-02);
+}
+
+.ds-textinput--invalid .ds-textinput__field {
+  background: var(--color-error-01);
+  border-color: var(--color-error-02);
+}
+
+.ds-textinput--invalid .ds-textinput__field:focus-visible {
+  border-color: var(--color-error-02);
+}
+
+.ds-textinput__help {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-text-disabled);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-textinput__help--invalid {
+  color: var(--color-error-02);
+}
+
+.ds-textinput__error-icon {
+  flex-shrink: 0;
+}
+
+/* ── Size variants (backward compatibility) ── */
+.ds-textinput--sm .ds-textinput__field {
+  min-height: calc(var(--spacing) * 10);
+}
+
+.ds-textinput--md .ds-textinput__field {
+  min-height: calc(var(--spacing) * 13);
+}
+
+.ds-textinput--lg .ds-textinput__field {
+  min-height: calc(var(--spacing) * 15);
+}
+
+/* ── Loading state ── */
+.ds-textinput--loading .ds-textinput__field {
+  cursor: wait;
+}
+
+.ds-textinput__loading {
+  position: absolute;
+  right: calc(var(--spacing) * 3);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-textinput__loading-dot {
+  width: calc(var(--spacing) * 1.5);
+  height: calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-full);
+  background: var(--color-text-disabled);
+  animation: ds-textinput-loading 1.4s infinite ease-in-out both;
+}
+
+.ds-textinput__loading-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.ds-textinput__loading-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes ds-textinput-loading {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-textinput__loading-dot {
+    animation: none;
+    opacity: 0.6;
+  }
+  .ds-textinput__field {
+    transition: none;
+  }
+}

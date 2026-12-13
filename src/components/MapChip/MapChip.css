@@ -1,0 +1,88 @@
+/* MapChip — semantic/layout tokens only. No primitive literals. */
+
+.ds-map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+  white-space: nowrap;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+/* Hover state */
+.ds-map-chip:hover {
+  transform: scale(1.05);
+}
+
+/* Pressed state */
+.ds-map-chip:active {
+  transform: scale(0.98);
+}
+
+/* Focus state */
+.ds-map-chip:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* Selected state */
+.ds-map-chip--selected {
+  background: var(--color-text);
+  color: var(--color-on-primary);
+}
+
+/* Viewed state */
+.ds-map-chip--viewed {
+  background: var(--color-neutral-02);
+  border: var(--border-width-thin) solid var(--color-neutral-06);
+}
+
+/* Favorited state */
+.ds-map-chip--favorited {
+  gap: calc(var(--spacing) * 1);
+}
+
+.ds-map-chip__text {
+  line-height: 1;
+}
+
+.ds-map-chip__heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.ds-map-chip__heart:focus-visible {
+  outline: 2px solid var(--color-primary-01);
+  outline-offset: 2px;
+  border-radius: var(--radius-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-map-chip {
+    transition: none;
+  }
+  .ds-map-chip:hover {
+    transform: none;
+  }
+  .ds-map-chip:active {
+    transform: none;
+  }
+}

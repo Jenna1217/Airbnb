@@ -1,0 +1,174 @@
+/* Dropdown — semantic/layout tokens only. No primitive literals. */
+
+.ds-dropdown {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  min-width: calc(var(--spacing) * 48);
+}
+
+.ds-dropdown__label {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-regular);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  color: var(--color-text-disabled);
+}
+
+.ds-dropdown__field {
+  position: relative;
+}
+
+.ds-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+  width: 100%;
+  min-height: calc(var(--spacing) * 13);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-neutral-06);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+  box-sizing: border-box;
+}
+
+/* Hover state */
+.ds-dropdown__trigger:hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--color-border-strong);
+}
+
+/* Focus state */
+.ds-dropdown__trigger:focus-visible {
+  outline: none;
+  border: 2px solid var(--color-text);
+  padding: calc(var(--spacing) * 4 - 1px) calc(var(--spacing) * 3 - 1px);
+}
+
+/* Disabled state */
+.ds-dropdown__trigger:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* Loading state */
+.ds-dropdown--loading .ds-dropdown__trigger {
+  cursor: wait;
+}
+
+/* Error state */
+.ds-dropdown__trigger[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-thick);
+}
+
+.ds-dropdown__placeholder {
+  color: var(--color-text-disabled);
+}
+
+.ds-dropdown__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-dropdown__chevron {
+  flex: 0 0 auto;
+  color: var(--color-text);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-dropdown__loading {
+  flex: 0 0 auto;
+}
+
+.ds-dropdown__custom-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.ds-dropdown__trigger[aria-expanded="true"] .ds-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.ds-dropdown__list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--spacing));
+  left: 0;
+  right: 0;
+  max-height: calc(var(--spacing) * 60);
+  overflow-y: auto;
+  margin: 0;
+  padding: calc(var(--spacing) * 1);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  list-style: none;
+}
+
+.ds-dropdown__option {
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body-2);
+  cursor: pointer;
+}
+
+.ds-dropdown__option[data-active] {
+  background: var(--color-surface);
+}
+
+.ds-dropdown__option[aria-selected="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-dropdown__option[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-dropdown__help {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  color: var(--color-text-disabled);
+}
+
+.ds-dropdown__help--invalid {
+  color: var(--color-danger);
+}
+
+/* Size variants */
+.ds-dropdown--sm .ds-dropdown__trigger {
+  min-height: calc(var(--spacing) * 10);
+}
+
+.ds-dropdown--lg .ds-dropdown__trigger {
+  min-height: calc(var(--spacing) * 15);
+}
+
+/* Inline type */
+.ds-dropdown--inline .ds-dropdown__trigger {
+  border-color: transparent;
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-dropdown__chevron {
+    transition: none;
+  }
+}
